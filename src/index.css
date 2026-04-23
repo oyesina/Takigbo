@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  
+  --color-terracotta: #A13D2D;
+  --color-gold: #C5A059;
+  --color-forest: #1B3022;
+  --color-ink: #0A0A0A;
+  --color-card-bg: #141414;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0A0A0A] text-[#E5E5E5] font-sans selection:bg-[#A13D2D] selection:text-white;
+  }
+
+  h1, h2, h3, h4, .serif {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .card-gradient {
+    background: linear-gradient(180deg, rgba(30, 30, 30, 0) 0%, rgba(10, 10, 10, 0.95) 100%);
+  }
+
+  /* Inline glass properties directly to avoid apply order issues */
+  .tribe-pill {
+    @apply px-8 py-2.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-xl text-sm transition-all hover:bg-terracotta hover:border-terracotta hover:text-white;
+  }
+
+  .tribe-pill-active {
+    @apply bg-terracotta border-terracotta text-white font-bold;
+  }
+}
